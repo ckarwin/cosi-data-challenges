@@ -11,6 +11,22 @@ We employed MEGAlib to simulate 3 months of instrumental and astrophysical backg
 ### Reference 
 A detailed description of the background simulations for DC4 can be found in [Gallego et al. 2026](https://iopscience.iop.org/article/10.3847/1538-4357/ae32f4). 
 
+## Using the Background Models
+
+### Total Model and Components
+In addition to the individual BG components, we provide the total global BG model, which is the sum of all components. **For the analysis of a simple point source, we recommend using the total global model.** The individual components remain available for users who want to study or fit them separately.
+
+### Spectral Scaling
+cosipy can scale the BG model by a power-law (PL) spectral model, with two free parameters: a normalization and an index (see [cosipy PR #699](https://github.com/cositools/cosipy/pull/699)). The normalization sets the overall BG rate. The index tilts the spectral shape of the model: each energy bin is reweighted by $E^{-\mathrm{index}}$ (averaged over the bin), and the model is then renormalized so that the total rate is still set by the normalization. An index of 0 leaves the model unchanged, a positive index softens it (fewer counts at high energies), and a negative index hardens it. Note that the index is a tilt relative to the input model, not the absolute spectral index of the BG. This gives the fit some freedom to correct for spectral differences between the model and the data.
+
+### Time Dependence
+The BG rate varies in time on several scales ([Gallego et al. 2026](https://iopscience.iop.org/article/10.3847/1538-4357/ae32f4)):
+- **Geomagnetic cutoff:** On minute timescales, the rate varies along the orbit, anti-correlated with the geomagnetic cutoff rigidity.
+- **Activation build-up:** Over days to years, the delayed (activation) component grows as long-lived isotopes accumulate in the instrument.
+- **Instrument pointing:** The rate also depends on the instrument orientation, such as the rocking between the northern and southern sky.
+
+The BG models provided for DC5 are time-integrated. A time-dependent BG model, along with methods for fitting the time-dependent BG, is planned for launch but is not part of DC5.
+
 ## Input Models
 
 ### Spectra and Source Files 
